@@ -17,6 +17,7 @@ jobs:
     # 1. Descargar el código del repositorio e nstalar python
     - uses: actions/checkout@v4
     - name: Configurar python 3.14
+    # Instalar python y configurar 
       uses: actions/setup-python@v5
       with:
         python-version: "3.14"
@@ -32,9 +33,11 @@ jobs:
     # 4. Contruir la imagen de docker
     - name : Construrir la imagen
       run: docker build -t ghcr.io/ezequiel1413/pytest_4tob:1.0.0 .
+
     # 5. Login a github - se debe tener lista la variable o secret GHCR_PATH
     - name: Login a GHCR
-      run: echo "${{secrets.GHCR_PATH}}" | docker login ghcr.io -u ${{github.actor}} --pasword-stdin
+      run: echo "${{secrets.GHCR_PATH}}" | docker login ghcr.io -u ${{github.actor}} --password-stdin
+    
     # 6. Subuir la imagen a GHCR
     - name: Subir la imagen a GHCR
       run: docker push ghcr.io/ezequiel1413/pytest_4tob:1.0.0
